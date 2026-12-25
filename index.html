@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMI Calculator | Credit Samadhaan</title>
+  <meta
+    name="description"
+    content="Simple loan EMI calculator: enter loan amount, annual interest rate, and tenure to see your monthly EMI, total interest, and total payable amount."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Credit Samadhaan EMI Calculator">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+            <rect width="28" height="28" rx="8" fill="#142f56" />
+            <path d="M7.5 18.5a7.5 7.5 0 0 1 13-5" stroke="#3fb376" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M14 15.5l4.2-4.2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="14" cy="15.5" r="2" fill="#ffffff" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Credit Samadhaan</span>
+          <span class="brand-sub">EMI Calculator</span>
+        </span>
+      </a>
+
+      <a
+        class="header-link"
+        href="https://creditsamadhaan.com/guides/how-to-improve-cibil-score/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        CIBIL Score Guide
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Free Credit Tool</p>
+        <h1>Loan EMI Calculator</h1>
+        <p class="hero-copy">
+          Enter your loan amount, interest rate, and tenure to estimate your monthly EMI,
+          total interest, and total repayment before you apply.
+        </p>
+      </div>
+    </section>
+
+    <section class="calculator-section">
+      <div class="container">
+        <div class="calc-card" aria-label="EMI Calculator">
+          <!-- Inputs Column -->
+          <div class="calc-inputs">
+            <div class="preset-row" role="group" aria-label="Quick loan presets">
+              <button type="button" class="preset-btn is-active" data-preset="home">Home Loan</button>
+              <button type="button" class="preset-btn" data-preset="car">Car Loan</button>
+              <button type="button" class="preset-btn" data-preset="personal">Personal Loan</button>
+            </div>
+
+            <!-- Loan Amount -->
+            <div class="field-group">
+              <div class="field-header">
+                <label for="amountInput">Loan amount</label>
+                <div class="number-box">
+                  <span class="affix affix-left" aria-hidden="true">₹</span>
+                  <input
+                    id="amountInput"
+                    type="number"
+                    inputmode="numeric"
+                    min="10000"
+                    max="100000000"
+                    step="10000"
+                    value="2500000"
+                    aria-describedby="amountHelp amountError"
+                  />
+                </div>
+              </div>
+              <input
+                id="amountSlider"
+                class="range-slider"
+                type="range"
+                min="10000"
+                max="20000000"
+                step="10000"
+                value="2500000"
+                aria-label="Loan amount slider"
+              />
+              <div class="range-meta">
+                <span>₹10,000</span>
+                <span id="amountHelp" class="meta-live">₹25 Lakh</span>
+                <span>₹2 Cr</span>
+              </div>
+              <p id="amountError" class="field-error" role="alert" hidden></p>
+            </div>
+
+            <!-- Interest Rate -->
+            <div class="field-group">
+              <div class="field-header">
+                <label for="rateInput">Interest rate (p.a.)</label>
+                <div class="number-box number-box-sm">
+                  <input
+                    id="rateInput"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    max="40"
+                    step="0.05"
+                    value="8.5"
+                    aria-describedby="rateError"
+                  />
+                  <span class="affix affix-right" aria-hidden="true">%</span>
+                </div>
+              </div>
+              <input
+                id="rateSlider"
+                class="range-slider"
+                type="range"
+                min="0"
+                max="30"
+                step="0.05"
+                value="8.5"
+                aria-label="Interest rate slider"
+              />
+              <div class="range-meta">
+                <span>0%</span>
+                <span>15%</span>
+                <span>30%</span>
+              </div>
+              <p id="rateError" class="field-error" role="alert" hidden></p>
+            </div>
+
+            <!-- Loan Tenure -->
+            <div class="field-group">
+              <div class="field-header">
+                <div class="label-with-toggle">
+                  <label for="tenureInput">Loan tenure</label>
+                  <div class="unit-toggle" role="group" aria-label="Tenure unit">
+                    <button type="button" class="unit-btn is-active" data-unit="years" aria-pressed="true">Yr</button>
+                    <button type="button" class="unit-btn" data-unit="months" aria-pressed="false">Mo</button>
+                  </div>
+                </div>
+                <div class="number-box number-box-sm">
+                  <input
+                    id="tenureInput"
+                    type="number"
+                    inputmode="numeric"
+                    min="1"
+                    max="30"
+                    step="1"
+                    value="20"
+                    aria-describedby="tenureHelp tenureError"
+                  />
+                  <span id="tenureAffix" class="affix affix-right" aria-hidden="true">yr</span>
+                </div>
+              </div>
+              <input
+                id="tenureSlider"
+                class="range-slider"
+                type="range"
+                min="1"
+                max="30"
+                step="1"
+                value="20"
+                aria-label="Loan tenure slider"
+              />
+              <div class="range-meta">
+                <span id="tenureMin">1 Yr</span>
+                <span id="tenureHelp" class="meta-live">240 monthly payments</span>
+                <span id="tenureMax">30 Yr</span>
+              </div>
+              <p id="tenureError" class="field-error" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <!-- Results Column -->
+          <div class="calc-results" aria-live="polite">
+            <div class="emi-highlight">
+              <p class="result-label">Monthly EMI</p>
+              <p id="emiValue" class="emi-amount">₹21,696</p>
+              <p id="emiSubtext" class="emi-subtext">payable every month for 20 years (240 EMIs)</p>
+            </div>
+
+            <div class="breakdown-visual">
+              <div class="donut-wrap">
+                <svg class="donut" viewBox="0 0 120 120" width="136" height="136" role="img" aria-label="Principal and interest breakdown">
+                  <circle class="donut-track" cx="60" cy="60" r="46" />
+                  <circle id="donutInterest" class="donut-segment donut-interest" cx="60" cy="60" r="46" />
+                  <circle id="donutPrincipal" class="donut-segment donut-principal" cx="60" cy="60" r="46" />
+                </svg>
+                <div class="donut-center">
+                  <span id="interestShare" class="donut-pct">52%</span>
+                  <span class="donut-caption">interest</span>
+                </div>
+              </div>
+
+              <dl class="summary-list">
+                <div class="summary-row">
+                  <dt><span class="swatch swatch-principal" aria-hidden="true"></span>Principal amount</dt>
+                  <dd id="principalOut">₹25,00,000</dd>
+                </div>
+                <div class="summary-row">
+                  <dt><span class="swatch swatch-interest" aria-hidden="true"></span>Total interest</dt>
+                  <dd id="interestOut">₹27,06,939</dd>
+                </div>
+                <div class="summary-row summary-total">
+                  <dt>Total payable</dt>
+                  <dd id="totalOut">₹52,06,939</dd>
+                </div>
+              </dl>
+            </div>
+
+            <aside class="cibil-tip">
+              <p class="tip-title">Protect your CIBIL score</p>
+              <p class="tip-body">
+                Paying every EMI on time is the single biggest factor in your CIBIL score — missed
+                EMIs show as days past due. Choose an EMI you can comfortably cover with auto-debit,
+                and avoid applying to many lenders close together.
+                <a
+                  href="https://creditsamadhaan.com/guides/how-to-improve-cibil-score/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Read the CIBIL guide →</a>
+              </p>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Optional Collapsible Schedule -->
+        <details class="schedule-card" id="scheduleDetails">
+          <summary class="schedule-summary">
+            <span>View year-by-year repayment schedule</span>
+            <span class="summary-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="schedule-body">
+            <div class="table-wrap">
+              <table class="schedule-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Year</th>
+                    <th scope="col">Principal paid</th>
+                    <th scope="col">Interest paid</th>
+                    <th scope="col">Total paid</th>
+                    <th scope="col">Balance left</th>
+                  </tr>
+                </thead>
+                <tbody id="scheduleBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="formula">
+        Formula: <code>EMI = P × r × (1 + r)<sup>n</sup> / ((1 + r)<sup>n</sup> − 1)</code>
+        where <code>P</code> is loan amount, <code>r</code> is monthly interest rate, and
+        <code>n</code> is number of monthly instalments.
+      </p>
+      <p class="disclaimer">
+        Figures are rounded estimates for planning purposes. Actual EMIs may vary slightly due to
+        lender rounding, processing fees, or floating-rate changes.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
